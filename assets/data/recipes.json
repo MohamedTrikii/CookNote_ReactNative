@@ -1,0 +1,594 @@
+[
+  {
+    "id": "rec-001",
+    "title": "Velouté de Potimarron",
+    "description": "Une soupe onctueuse et réconfortante aux saveurs automnales, relevée d'une pointe de muscade.",
+    "category": "Entrée",
+    "difficulty": "easy",
+    "prepTime": 15,
+    "cookTime": 25,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Potimarron", "quantity": 800, "unit": "g" },
+      { "name": "Oignon jaune", "quantity": 1, "unit": "pièce" },
+      { "name": "Crème fraîche", "quantity": 100, "unit": "ml" },
+      { "name": "Bouillon de légumes", "quantity": 750, "unit": "ml" },
+      { "name": "Beurre", "quantity": 20, "unit": "g" }
+    ],
+    "steps": [
+      "Laver et couper le potimarron en cubes sans l'éplucher.",
+      "Faire revenir l'oignon émincé dans le beurre pendant 5 minutes.",
+      "Ajouter le potimarron et le bouillon, puis laisser mijoter 20 minutes.",
+      "Mixer finement et incorporer la crème fraîche avant de servir chaud."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=800"
+  },
+  {
+    "id": "rec-002",
+    "title": "Bruschetta Tomates Basilic",
+    "description": "Des tranches de pain grillé frottées à l'ail et garnies de tomates fraîches marinées.",
+    "category": "Entrée",
+    "difficulty": "easy",
+    "prepTime": 15,
+    "cookTime": 5,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Pain de campagne", "quantity": 8, "unit": "tranches" },
+      { "name": "Tomates mûres", "quantity": 4, "unit": "pièces" },
+      { "name": "Basilic frais", "quantity": 10, "unit": "feuilles" },
+      { "name": "Ail", "quantity": 1, "unit": "gousse" },
+      { "name": "Huile d'olive", "quantity": 45, "unit": "ml" }
+    ],
+    "steps": [
+      "Couper les tomates en petits dés et les mélanger avec le basilic ciselé et l'huile d'olive.",
+      "Faire griller les tranches de pain au four ou au grille-pain.",
+      "Frotter le pain encore chaud avec la gousse d'ail coupée en deux.",
+      "Déposer généreusement la préparation aux tomates et servir aussitôt."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=800"
+  },
+  {
+    "id": "rec-003",
+    "title": "Salade César Poulet",
+    "description": "La célèbre salade croquante avec laitue romaine, poulet grillé, croûtons et copeaux de parmesan.",
+    "category": "Entrée",
+    "difficulty": "easy",
+    "prepTime": 20,
+    "cookTime": 10,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Laitue romaine", "quantity": 1, "unit": "pièce" },
+      { "name": "Filet de poulet", "quantity": 250, "unit": "g" },
+      { "name": "Parmesan", "quantity": 40, "unit": "g" },
+      { "name": "Croûtons à l'ail", "quantity": 50, "unit": "g" },
+      { "name": "Sauce César", "quantity": 60, "unit": "ml" }
+    ],
+    "steps": [
+      "Saisir les filets de poulet assaisonnés à la poêle puis les couper en lanières.",
+      "Laver, essorer et couper la laitue romaine en gros morceaux.",
+      "Mélanger la salade avec la sauce César, le poulet et les croûtons.",
+      "Parsemer de copeaux de parmesan juste avant de servir."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=800"
+  },
+  {
+    "id": "rec-004",
+    "title": "Carpaccio de Courgettes au Citron",
+    "description": "Une entrée fraîche et légère aux fines rondelles de courgettes marinées et pignons torréfiés.",
+    "category": "Entrée",
+    "difficulty": "easy",
+    "prepTime": 15,
+    "cookTime": 0,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Courgettes jeunes", "quantity": 2, "unit": "pièces" },
+      { "name": "Jus de citron", "quantity": 30, "unit": "ml" },
+      { "name": "Huile d'olive", "quantity": 30, "unit": "ml" },
+      { "name": "Pignons de pin", "quantity": 25, "unit": "g" },
+      { "name": "Feta", "quantity": 60, "unit": "g" }
+    ],
+    "steps": [
+      "Trancher les courgettes très finement à la mandoline.",
+      "Disposer les rondelles en rosace dans une assiette.",
+      "Arroser de jus de citron et d'huile d'olive, puis laisser mariner 10 minutes.",
+      "Parsemer de feta émiettée et de pignons dorés à sec."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800"
+  },
+  {
+    "id": "rec-005",
+    "title": "Gaspacho Andalou",
+    "description": "Soupe froide espagnole rafraîchissante aux tomates, poivrons et concombres.",
+    "category": "Entrée",
+    "difficulty": "easy",
+    "prepTime": 20,
+    "cookTime": 0,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Tomates", "quantity": 600, "unit": "g" },
+      { "name": "Concombre", "quantity": 1, "unit": "pièce" },
+      { "name": "Poivron rouge", "quantity": 1, "unit": "pièce" },
+      { "name": "Huile d'olive", "quantity": 40, "unit": "ml" },
+      { "name": "Vinaigre de xérès", "quantity": 20, "unit": "ml" }
+    ],
+    "steps": [
+      "Laver et couper grossièrement les tomates, le concombre pelé et le poivron.",
+      "Placer les légumes dans un blender avec l'huile et le vinaigre.",
+      "Mixer jusqu'à obtenir une texture bien lisse.",
+      "Réserver au frais au moins 2 heures avant de servir."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=800"
+  },
+  {
+    "id": "rec-006",
+    "title": "Spaghetti Carbonara Authentique",
+    "description": "La vraie recette romaine sans crème, avec guanciale croustillant, pecorino et œufs.",
+    "category": "Plat",
+    "difficulty": "medium",
+    "prepTime": 10,
+    "cookTime": 15,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Spaghetti", "quantity": 400, "unit": "g" },
+      { "name": "Guanciale ou lardons", "quantity": 150, "unit": "g" },
+      { "name": "Jaunes d'œufs", "quantity": 4, "unit": "pièces" },
+      { "name": "Pecorino Romano râpé", "quantity": 80, "unit": "g" },
+      { "name": "Poivre noir", "quantity": 5, "unit": "g" }
+    ],
+    "steps": [
+      "Cuire les spaghetti al dente dans une grande casserole d'eau salée.",
+      "Faire dorer le guanciale à la poêle sans ajout de matière grasse.",
+      "Fouetter les jaunes d'œufs avec le pecorino et beaucoup de poivre noir.",
+      "Hors du feu, mélanger les pâtes égouttées avec le guanciale, la sauce aux œufs et un peu d'eau de cuisson."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1612874742237-6526221588e3?w=800"
+  },
+  {
+    "id": "rec-007",
+    "title": "Curry de Poulet au Lait de Coco",
+    "description": "Un plat parfumé et crémeux aux épices douces, servi idéalement avec du riz basmati.",
+    "category": "Plat",
+    "difficulty": "easy",
+    "prepTime": 15,
+    "cookTime": 25,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Blancs de poulet", "quantity": 600, "unit": "g" },
+      { "name": "Lait de coco", "quantity": 400, "unit": "ml" },
+      { "name": "Pâte de curry jaune", "quantity": 30, "unit": "g" },
+      { "name": "Oignon", "quantity": 1, "unit": "pièce" },
+      { "name": "Riz basmati", "quantity": 300, "unit": "g" }
+    ],
+    "steps": [
+      "Couper le poulet en dés et émincer l'oignon.",
+      "Faire revenir l'oignon puis ajouter la pâte de curry pendant 2 minutes.",
+      "Saisir le poulet, verser le lait de coco et laisser mijoter 20 minutes.",
+      "Servir chaud accompagné de riz basmati cuit à la vapeur."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800"
+  },
+  {
+    "id": "rec-008",
+    "title": "Risotto aux Champignons",
+    "description": "Un risotto crémeux au riz Arborio, champignons de Paris poêlés et parmesan.",
+    "category": "Plat",
+    "difficulty": "medium",
+    "prepTime": 15,
+    "cookTime": 30,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Riz Arborio", "quantity": 320, "unit": "g" },
+      { "name": "Champignons de Paris", "quantity": 300, "unit": "g" },
+      { "name": "Bouillon de volaille", "quantity": 1000, "unit": "ml" },
+      { "name": "Parmesan râpé", "quantity": 70, "unit": "g" },
+      { "name": "Échalote", "quantity": 2, "unit": "pièces" }
+    ],
+    "steps": [
+      "Faire revenir les champignons tranchés à la poêle puis réserver.",
+      "Nacrer le riz avec les échalotes émincées dans un peu de beurre.",
+      "Ajouter le bouillon chaud louche par louche en remuant régulièrement pendant 18 minutes.",
+      "Incorporer les champignons et le parmesan hors du feu avant de servir."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800"
+  },
+  {
+    "id": "rec-009",
+    "title": "Saumon Rôti aux Légumes de Saison",
+    "description": "Pavés de saumon dorés au four sur un lit de brocolis, carottes et pommes de terre.",
+    "category": "Plat",
+    "difficulty": "easy",
+    "prepTime": 15,
+    "cookTime": 25,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Pavés de saumon", "quantity": 2, "unit": "pièces" },
+      { "name": "Brocoli", "quantity": 200, "unit": "g" },
+      { "name": "Carottes", "quantity": 2, "unit": "pièces" },
+      { "name": "Huile d'olive", "quantity": 30, "unit": "ml" },
+      { "name": "Citron", "quantity": 1, "unit": "pièce" }
+    ],
+    "steps": [
+      "Préchauffer le four à 200°C.",
+      "Disposer les légumes coupés sur une plaque avec l'huile d'olive et enfourner 15 minutes.",
+      "Ajouter les pavés de saumon et des rondelles de citron, puis cuire 10 minutes supplémentaires.",
+      "Assaisonner et servir immédiatement."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800"
+  },
+  {
+    "id": "rec-010",
+    "title": "Boeuf Bourguignon Traditionnel",
+    "description": "Mijoté de bœuf tendre au vin rouge, carottes, lardons et champignons.",
+    "category": "Plat",
+    "difficulty": "hard",
+    "prepTime": 30,
+    "cookTime": 150,
+    "servings": 6,
+    "ingredients": [
+      { "name": "Bœuf à braiser", "quantity": 1000, "unit": "g" },
+      { "name": "Vin rouge de Bourgogne", "quantity": 750, "unit": "ml" },
+      { "name": "Carottes", "quantity": 4, "unit": "pièces" },
+      { "name": "Lardons fumés", "quantity": 150, "unit": "g" },
+      { "name": "Champignons", "quantity": 250, "unit": "g" }
+    ],
+    "steps": [
+      "Faire dorer les morceaux de bœuf dans une cocotte chaude puis réserver.",
+      "Faire revenir les lardons et les carottes en rondelles.",
+      "Remettre la viande, couvrir de vin rouge et laisser mijoter à feu doux 2h30.",
+      "Ajouter les champignons poêlés 15 minutes avant la fin de la cuisson."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=800"
+  },
+  {
+    "id": "rec-011",
+    "title": "Fondant au Chocolat Noir",
+    "description": "Un gâteau au cœur coulant et intense en chocolat noir, prêt en moins de 25 minutes.",
+    "category": "Dessert",
+    "difficulty": "medium",
+    "prepTime": 10,
+    "cookTime": 12,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Chocolat noir 70%", "quantity": 200, "unit": "g" },
+      { "name": "Beurre", "quantity": 150, "unit": "g" },
+      { "name": "Œufs", "quantity": 4, "unit": "pièces" },
+      { "name": "Sucre", "quantity": 100, "unit": "g" },
+      { "name": "Farine", "quantity": 50, "unit": "g" }
+    ],
+    "steps": [
+      "Préchauffer le four à 200°C et beurrer les ramequins.",
+      "Faire fondre le chocolat et le beurre ensemble au bain-marie.",
+      "Fouetter les œufs avec le sucre, incorporer la farine puis le chocolat fondu.",
+      "Répartir dans les moules et cuire 10 à 12 minutes pour garder un cœur fondant."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800"
+  },
+  {
+    "id": "rec-012",
+    "title": "Tiramisu Classique au Café",
+    "description": "Le dessert italien incontournable aux biscuits cuillère, mascarpone et cacao.",
+    "category": "Dessert",
+    "difficulty": "medium",
+    "prepTime": 25,
+    "cookTime": 0,
+    "servings": 6,
+    "ingredients": [
+      { "name": "Mascarpone", "quantity": 500, "unit": "g" },
+      { "name": "Œufs", "quantity": 4, "unit": "pièces" },
+      { "name": "Sucre", "quantity": 100, "unit": "g" },
+      { "name": "Biscuits à la cuillère", "quantity": 24, "unit": "pièces" },
+      { "name": "Café fort refroidi", "quantity": 250, "unit": "ml" }
+    ],
+    "steps": [
+      "Séparer les blancs des jaunes et fouetter les jaunes avec le sucre jusqu'à blanchiment.",
+      "Incorporer le mascarpone puis délicatement les blancs montés en neige.",
+      "Tremper rapidement les biscuits dans le café et alterner couches de biscuits et de crème.",
+      "Réfrigérer au moins 4 heures et saupoudrer de cacao amer avant de servir."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=800"
+  },
+  {
+    "id": "rec-013",
+    "title": "Tarte aux Pommes Rustique",
+    "description": "Une pâte brisée dorée garnie de pommes caramélisées à la cannelle.",
+    "category": "Dessert",
+    "difficulty": "easy",
+    "prepTime": 20,
+    "cookTime": 35,
+    "servings": 6,
+    "ingredients": [
+      { "name": "Pâte brisée", "quantity": 1, "unit": "rouleau" },
+      { "name": "Pommes Golden", "quantity": 5, "unit": "pièces" },
+      { "name": "Sucre roux", "quantity": 50, "unit": "g" },
+      { "name": "Beurre", "quantity": 25, "unit": "g" },
+      { "name": "Cannelle moulue", "quantity": 5, "unit": "g" }
+    ],
+    "steps": [
+      "Étaler la pâte brisée dans un moule à tarte et piquer le fond.",
+      "Éplucher et trancher les pommes en fines lamelles.",
+      "Disposer les pommes en rosace, parsemer de sucre, cannelle et noisettes de beurre.",
+      "Enfourner 35 minutes à 180°C jusqu'à belle coloration dorée."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?w=800"
+  },
+  {
+    "id": "rec-014",
+    "title": "Crème Brûlée à la Vanille",
+    "description": "Crème onctueuse infusée à la vanille Bourbon sous une fine croûte de sucre caramélisé.",
+    "category": "Dessert",
+    "difficulty": "hard",
+    "prepTime": 20,
+    "cookTime": 45,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Crème liquide entière", "quantity": 500, "unit": "ml" },
+      { "name": "Jaunes d'œufs", "quantity": 5, "unit": "pièces" },
+      { "name": "Sucre", "quantity": 80, "unit": "g" },
+      { "name": "Gousse de vanille", "quantity": 1, "unit": "pièce" },
+      { "name": "Cassonade", "quantity": 40, "unit": "g" }
+    ],
+    "steps": [
+      "Infuser la gousse de vanille fendue dans la crème chaude pendant 15 minutes.",
+      "Fouetter les jaunes avec le sucre, puis verser la crème tiède en filet.",
+      "Cuire au bain-marie dans des ramequins 45 minutes à 150°C.",
+      "Laisser refroidir puis saupoudrer de cassonade et caraméliser au chalumeau."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1470124182917-cc6e71b22ecc?w=800"
+  },
+  {
+    "id": "rec-015",
+    "title": "Pancakes Moelleux au Sirop d'Érable",
+    "description": "Des pancakes épais et aériens parfaits pour le brunch du week-end.",
+    "category": "Dessert",
+    "difficulty": "easy",
+    "prepTime": 10,
+    "cookTime": 15,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Farine", "quantity": 250, "unit": "g" },
+      { "name": "Lait", "quantity": 300, "unit": "ml" },
+      { "name": "Œufs", "quantity": 2, "unit": "pièces" },
+      { "name": "Levure chimique", "quantity": 10, "unit": "g" },
+      { "name": "Sirop d'érable", "quantity": 60, "unit": "ml" }
+    ],
+    "steps": [
+      "Mélanger la farine, la levure et une pincée de sel dans un saladier.",
+      "Incorporer les œufs battus et le lait progressivement pour éviter les grumeaux.",
+      "Cuire des petites louches de pâte sur une poêle chaude légèrement beurrée.",
+      "Servir empilés avec du sirop d'érable."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=800"
+  },
+  {
+    "id": "rec-016",
+    "title": "Smoothie Mangue Passion",
+    "description": "Boisson vitaminée et veloutée aux fruits exotiques et lait d'amande.",
+    "category": "Boisson",
+    "difficulty": "easy",
+    "prepTime": 5,
+    "cookTime": 0,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Mangue mûre", "quantity": 1, "unit": "pièce" },
+      { "name": "Fruits de la passion", "quantity": 2, "unit": "pièces" },
+      { "name": "Lait d'amande", "quantity": 250, "unit": "ml" },
+      { "name": "Miel", "quantity": 15, "unit": "ml" }
+    ],
+    "steps": [
+      "Éplucher et couper la chair de la mangue en morceaux.",
+      "Récupérer la pulpe des fruits de la passion.",
+      "Mixer tous les ingrédients jusqu'à consistance lisse et mousseuse.",
+      "Servir très frais avec quelques glaçons."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=800"
+  },
+  {
+    "id": "rec-017",
+    "title": "Thé Glacé Pêche Menthe",
+    "description": "Infusion rafraîchissante de thé noir aux pêches juteuses et feuilles de menthe.",
+    "category": "Boisson",
+    "difficulty": "easy",
+    "prepTime": 10,
+    "cookTime": 5,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Thé noir", "quantity": 3, "unit": "sachets" },
+      { "name": "Eau", "quantity": 1000, "unit": "ml" },
+      { "name": "Pêches jaunes", "quantity": 2, "unit": "pièces" },
+      { "name": "Menthe fraîche", "quantity": 8, "unit": "feuilles" },
+      { "name": "Sucre de canne", "quantity": 30, "unit": "g" }
+    ],
+    "steps": [
+      "Infuser les sachets de thé dans l'eau frémissante pendant 5 minutes.",
+      "Ajouter le sucre et laisser refroidir complètement.",
+      "Incorporer les pêches en quartiers et les feuilles de menthe froissées.",
+      "Placer au frais 2 heures avant de servir sur glace."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800"
+  },
+  {
+    "id": "rec-018",
+    "title": "Citronnade Maison au Gingembre",
+    "description": "Limonade pétillante et tonique au citron jaune pressé et gingembre frais.",
+    "category": "Boisson",
+    "difficulty": "easy",
+    "prepTime": 10,
+    "cookTime": 0,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Citrons jaunes", "quantity": 4, "unit": "pièces" },
+      { "name": "Gingembre frais", "quantity": 20, "unit": "g" },
+      { "name": "Eau gazeuse", "quantity": 800, "unit": "ml" },
+      { "name": "Sirop d'agave", "quantity": 40, "unit": "ml" }
+    ],
+    "steps": [
+      "Presser le jus des citrons et râper finement le gingembre.",
+      "Mélanger le jus de citron, le gingembre et le sirop d'agave dans une carafe.",
+      "Filtrer puis allonger avec l'eau gazeuse bien fraîche.",
+      "Servir avec des rondelles de citron."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=800"
+  },
+  {
+    "id": "rec-019",
+    "title": "Chocolat Chaud Épicé",
+    "description": "Un chocolat chaud onctueux au vrai chocolat noir et une touche de cannelle.",
+    "category": "Boisson",
+    "difficulty": "easy",
+    "prepTime": 5,
+    "cookTime": 10,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Lait entier", "quantity": 400, "unit": "ml" },
+      { "name": "Chocolat noir", "quantity": 100, "unit": "g" },
+      { "name": "Cannelle", "quantity": 2, "unit": "g" },
+      { "name": "Sucre", "quantity": 15, "unit": "g" }
+    ],
+    "steps": [
+      "Faire chauffer le lait avec la cannelle dans une casserole.",
+      "Hors du feu, ajouter le chocolat haché et laisser fondre 2 minutes.",
+      "Fouetter énergiquement jusqu'à obtenir une boisson lisse et mousseuse.",
+      "Servir bien chaud."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?w=800"
+  },
+  {
+    "id": "rec-020",
+    "title": "Matcha Latte Glacé",
+    "description": "Boisson japonaise énergisante au thé vert matcha fouetté et lait d'avoine.",
+    "category": "Boisson",
+    "difficulty": "easy",
+    "prepTime": 5,
+    "cookTime": 0,
+    "servings": 1,
+    "ingredients": [
+      { "name": "Poudre de matcha", "quantity": 3, "unit": "g" },
+      { "name": "Eau chaude", "quantity": 50, "unit": "ml" },
+      { "name": "Lait d'avoine", "quantity": 200, "unit": "ml" },
+      { "name": "Glaçons", "quantity": 5, "unit": "pièces" }
+    ],
+    "steps": [
+      "Tamiser la poudre de matcha dans un bol.",
+      "Fouetter vivement avec l'eau chaude jusqu'à former une mousse fine.",
+      "Remplir un verre de glaçons et verser le lait d'avoine.",
+      "Ajouter le matcha par-dessus et déguster aussitôt."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=800"
+  },
+  {
+    "id": "rec-021",
+    "title": "Houmous Crémeux au Tahini",
+    "description": "Purée de pois chiches onctueuse à la crème de sésame, citron et cumin.",
+    "category": "Snack",
+    "difficulty": "easy",
+    "prepTime": 10,
+    "cookTime": 0,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Pois chiches cuits", "quantity": 400, "unit": "g" },
+      { "name": "Tahini", "quantity": 50, "unit": "g" },
+      { "name": "Jus de citron", "quantity": 30, "unit": "ml" },
+      { "name": "Ail", "quantity": 1, "unit": "gousse" },
+      { "name": "Huile d'olive", "quantity": 30, "unit": "ml" }
+    ],
+    "steps": [
+      "Égoutter les pois chiches en conservant un peu d'eau de cuisson.",
+      "Mixer les pois chiches avec le tahini, le citron, l'ail et un filet d'eau.",
+      "Ajuster l'assaisonnement et mixer jusqu'à obtenir une texture soyeuse.",
+      "Servir dans un bol avec un filet d'huile d'olive."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=800"
+  },
+  {
+    "id": "rec-022",
+    "title": "Energy Balls Dattes et Amandes",
+    "description": "Bouchées énergétiques sans cuisson aux dattes Medjool, amandes et cacao.",
+    "category": "Snack",
+    "difficulty": "easy",
+    "prepTime": 15,
+    "cookTime": 0,
+    "servings": 12,
+    "ingredients": [
+      { "name": "Dattes dénoyautées", "quantity": 200, "unit": "g" },
+      { "name": "Amandes", "quantity": 100, "unit": "g" },
+      { "name": "Cacao en poudre", "quantity": 20, "unit": "g" },
+      { "name": "Flocons d'avoine", "quantity": 50, "unit": "g" }
+    ],
+    "steps": [
+      "Mixer les amandes et les flocons d'avoine en poudre grossière.",
+      "Ajouter les dattes et le cacao puis mixer jusqu'à former une pâte compacte.",
+      "Former 12 petites boules entre les paumes des mains.",
+      "Réfrigérer 30 minutes avant de déguster."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?w=800"
+  },
+  {
+    "id": "rec-023",
+    "title": "Guacamole Frais aux Tortillas",
+    "description": "Avocats écrasés à la fourchette avec citron vert, coriandre et oignon rouge.",
+    "category": "Snack",
+    "difficulty": "easy",
+    "prepTime": 10,
+    "cookTime": 0,
+    "servings": 4,
+    "ingredients": [
+      { "name": "Avocats mûrs", "quantity": 3, "unit": "pièces" },
+      { "name": "Citron vert", "quantity": 1, "unit": "pièce" },
+      { "name": "Oignon rouge", "quantity": 0.5, "unit": "pièce" },
+      { "name": "Coriandre fraîche", "quantity": 10, "unit": "g" },
+      { "name": "Chips tortilla", "quantity": 150, "unit": "g" }
+    ],
+    "steps": [
+      "Couper les avocats, retirer les noyaux et écraser la chair à la fourchette.",
+      "Ajouter le jus de citron vert, l'oignon rouge ciselé et la coriandre hachée.",
+      "Saler et mélanger délicatement en gardant quelques morceaux.",
+      "Servir aussitôt avec des chips tortilla."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1600335895229-6e75511892c8?w=800"
+  },
+  {
+    "id": "rec-024",
+    "title": "Granola Maison Miel et Noix",
+    "description": "Mélange croustillant d'avoine dorée au four avec noix de pécan et miel.",
+    "category": "Snack",
+    "difficulty": "easy",
+    "prepTime": 10,
+    "cookTime": 25,
+    "servings": 8,
+    "ingredients": [
+      { "name": "Flocons d'avoine", "quantity": 300, "unit": "g" },
+      { "name": "Noix de pécan", "quantity": 100, "unit": "g" },
+      { "name": "Miel liquide", "quantity": 80, "unit": "ml" },
+      { "name": "Huile de coco", "quantity": 40, "unit": "ml" }
+    ],
+    "steps": [
+      "Préchauffer le four à 160°C.",
+      "Mélanger les flocons d'avoine et les noix concassées avec le miel et l'huile de coco fondue.",
+      "Étaler en couche fine sur une plaque de cuisson.",
+      "Cuire 25 minutes en remuant à mi-cuisson puis laisser refroidir pour qu'il durcisse."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1517093157656-b9eccef91cb1?w=800"
+  },
+  {
+    "id": "rec-025",
+    "title": "Chips de Kale au Parmesan",
+    "description": "Feuilles de chou kale rôties et croustillantes, assaisonnées au parmesan.",
+    "category": "Snack",
+    "difficulty": "easy",
+    "prepTime": 10,
+    "cookTime": 12,
+    "servings": 2,
+    "ingredients": [
+      { "name": "Chou kale", "quantity": 200, "unit": "g" },
+      { "name": "Huile d'olive", "quantity": 15, "unit": "ml" },
+      { "name": "Parmesan râpé", "quantity": 30, "unit": "g" }
+    ],
+    "steps": [
+      "Préchauffer le four à 170°C et laver puis sécher soigneusement les feuilles de kale.",
+      "Retirer les tiges centrales et masser les feuilles avec l'huile d'olive.",
+      "Saupoudrer de parmesan râpé et étaler sur une plaque sans chevauchement.",
+      "Enfourner 10 à 12 minutes jusqu'à ce que les bords soient croustillants."
+    ],
+    "imageUri": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800"
+  }
+]

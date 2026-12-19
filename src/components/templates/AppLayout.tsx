@@ -1,5 +1,7 @@
 import React, { type ReactNode } from 'react';
 import {
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -22,13 +24,15 @@ export interface AppLayoutProps {
   edges?: Edge[];
   /** Applies default horizontal/vertical padding when true. Defaults to `false`. */
   padded?: boolean;
+  /** Enables `KeyboardAvoidingView` around the content. Defaults to `true`. */
+  keyboardAvoiding?: boolean;
   /** Optional style override for the content container. */
   contentStyle?: StyleProp<ViewStyle>;
 }
 
 /**
  * General screen layout template providing safe-area handling, themed background,
- * status bar synchronization, optional header, and optional scroll container.
+ * status bar synchronization, keyboard avoidance, optional header, and optional scroll container.
  */
 export function AppLayout({
   children,
@@ -36,11 +40,29 @@ export function AppLayout({
   scrollable = false,
   edges = ['top', 'left', 'right'],
   padded = false,
+  keyboardAvoiding = true,
   contentStyle,
 }: AppLayoutProps): React.JSX.Element {
   const { theme, isDark } = useTheme();
 
   const paddingStyle = padded ? { padding: theme.spacing.md } : undefined;
+
+  const content = scrollable ? (
+    <ScrollView
+      style={styles.flex}
+      contentContainerStyle={[
+        styles.scrollContent,
+        paddingStyle,
+        contentStyle,
+      ]}
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+    >
+      {children}
+    </ScrollView>
+  ) : (
+    <View style={[styles.flex, paddingStyle, contentStyle]}>{children}</View>
+  );
 
   return (
     <SafeAreaView
@@ -50,24 +72,13 @@ export function AppLayout({
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
       {header ? <Header {...header} /> : null}
 
-      {scrollable ? (
-        <ScrollView
-          style={styles.flex}
-          contentContainerStyle={[
-            styles.scrollContent,
-            paddingStyle,
-            contentStyle,
-          ]}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps="handled"
-        >
-          {children}
-        </ScrollView>
-      ) : (
-        <View style={[styles.flex, paddingStyle, contentStyle]}>
-          {children}
-        </View>
-      )}
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        enabled={keyboardAvoiding}
+      >
+        {content}
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

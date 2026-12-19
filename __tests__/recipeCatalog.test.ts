@@ -37,7 +37,8 @@ describe('Recipes catalog & isRecipe validation (C2-C3)', () => {
     expect(() => validateRecipesCatalog({ invalid: true })).toThrow();
     const validSample = loadRecipesCatalog()[0];
     const result = validateRecipesCatalog([validSample, { id: 'broken' }]);
+    expect(validSample).toBeDefined();
     expect(result).toHaveLength(1);
-    expect(result[0]?.id).toBe(validSample.id);
+    expect(result[0]?.id).toBe(validSample?.id);
   });
 });

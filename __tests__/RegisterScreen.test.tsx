@@ -2,6 +2,7 @@ import React from 'react';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import App from '../App';
 import { Button, Header, Input } from '../src/components';
+import { RegisterScreen } from '../src/screens/RegisterScreen';
 import { AUTH_ERRORS, useAuthStore } from '../src/store/useAuthStore';
 
 jest.mock(
@@ -18,9 +19,11 @@ const LABELS = {
 
 let renderer: ReactTestRenderer.ReactTestRenderer;
 
-const input = (label: string) => renderer.root.findByProps({ label });
+// Login stays mounted under Register, so search in this screen only
+const screen = () => renderer.root.findByType(RegisterScreen);
+const input = (label: string) => screen().findByProps({ label });
 const errorsShown = () =>
-  renderer.root
+  screen()
     .findAllByType(Input)
     .map(item => item.props.error)
     .filter(Boolean);

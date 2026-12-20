@@ -46,9 +46,34 @@ describe('useRecipesStore (D3)', () => {
     useRecipesStore.setState({
       catalogRecipes: [],
       customRecipes: [],
+      randomRecipe: null,
+      randomLoading: false,
       loading: false,
       error: null,
     });
+  });
+
+  it('fetches a random recipe and filters recipes by query, category, and difficulty', async () => {
+    await useRecipesStore.getState().fetchCatalog();
+    await useRecipesStore.getState().fetchRandomRecipe();
+
+    const { randomRecipe } = useRecipesStore.getState();
+    expect(randomRecipe).not.toBeNull();
+
+    const desserts = useRecipesStore
+      .getState()
+      .filterRecipes({ category: 'Dessert', difficulty: 'easy' });
+    expect(desserts.length).toBeGreaterThan(0);
+    expect(
+      desserts.every(r => r.category === 'Dessert' && r.difficulty === 'easy'),
+    ).toBe(true);
+
+    const byQuery = useRecipesStore
+      .getState()
+      .filterRecipes({ query: 'tiramisu' });
+    expect(
+      byQuery.some(r => r.title.toLowerCase().includes('tiramisu')),
+    ).toBe(true);
   });
 
   it('loads catalog recipes and handles error/retry', async () => {

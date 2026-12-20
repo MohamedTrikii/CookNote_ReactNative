@@ -2,7 +2,10 @@ import React from 'react';
 import { Text } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useTheme } from '../hooks/useTheme';
-import { TabPlaceholderScreen } from '../screens/TabPlaceholderScreen';
+import { ShoppingScreen } from '../screens/ShoppingScreen';
+import { DiscoverStack } from './DiscoverStack';
+import { JournalStack } from './JournalStack';
+import { MyRecipesStack } from './MyRecipesStack';
 import type { AppTabsParamList } from './types';
 
 const Tab = createBottomTabNavigator<AppTabsParamList>();
@@ -36,10 +39,10 @@ export function AppTabs(): React.JSX.Element {
         },
       })}
     >
-      <Tab.Screen name="Discover" component={TabPlaceholderScreen} />
-      <Tab.Screen name="MyRecipes" component={TabPlaceholderScreen} />
-      <Tab.Screen name="Shopping" component={TabPlaceholderScreen} />
-      <Tab.Screen name="Journal" component={TabPlaceholderScreen} />
+      <Tab.Screen name="Discover" component={DiscoverStack} />
+      <Tab.Screen name="MyRecipes" component={MyRecipesStack} />
+      <Tab.Screen name="Shopping" component={ShoppingScreen} />
+      <Tab.Screen name="Journal" component={JournalStack} />
     </Tab.Navigator>
   );
 }

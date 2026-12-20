@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import {
   AppLayout,
@@ -28,6 +28,10 @@ export interface DiscoverScreenProps {
   favoriteIds?: readonly string[];
   /** Optional favorite toggle callback. */
   onToggleFavorite?: (recipeId: string) => void;
+  /** Opens the screen of the selected category. */
+  onOpenCategory?: (category: Category) => void;
+  /** Optional element on the right side of the header. */
+  headerRight?: ReactNode;
 }
 
 const DIFFICULTY_LABELS: Record<Difficulty, string> = {
@@ -44,6 +48,8 @@ export function DiscoverScreen({
   onSelectRecipe = () => {},
   favoriteIds = [],
   onToggleFavorite,
+  onOpenCategory,
+  headerRight,
 }: DiscoverScreenProps): React.JSX.Element {
   const { theme } = useTheme();
   const userId = useAuthStore(state => state.user?.id);
@@ -139,6 +145,14 @@ export function DiscoverScreen({
               </Pressable>
             ))}
           </ScrollView>
+          {selectedCategory && onOpenCategory ? (
+            <Button
+              title={`Ouvrir la catégorie ${selectedCategory}`}
+              size="sm"
+              variant="outline"
+              onPress={() => onOpenCategory(selectedCategory)}
+            />
+          ) : null}
         </View>
 
         <View style={{ gap: theme.spacing.xs }}>
@@ -215,6 +229,7 @@ export function DiscoverScreen({
       fetchRandomRecipe,
       filteredRecipes.length,
       hasActiveFilters,
+      onOpenCategory,
       onSelectRecipe,
       onToggleFavorite,
       randomLoading,
@@ -233,6 +248,7 @@ export function DiscoverScreen({
       header={{
         title: 'Découvrir',
         subtitle: 'Explorez le catalogue CookNote',
+        rightAction: headerRight,
       }}
       keyboardAvoiding={false}
     >

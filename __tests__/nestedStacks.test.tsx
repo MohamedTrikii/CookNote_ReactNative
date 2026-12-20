@@ -1,0 +1,155 @@
+import React from 'react';
+import ReactTestRenderer, { act } from 'react-test-renderer';
+import {
+  createNavigationContainerRef,
+  NavigationContainer,
+} from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Button, ProfileButton, RecipeCard } from '../src/components';
+import { ThemeProvider } from '../src/context/ThemeContext';
+import { RootNavigator } from '../src/navigation/RootNavigator';
+import type { RootStackParamList } from '../src/navigation/types';
+import { configureRecipeRepository } from '../src/repositories';
+import { CategoryScreen } from '../src/screens/CategoryScreen';
+import { DiscoverScreen } from '../src/screens/DiscoverScreen';
+import { useAuthStore } from '../src/store/useAuthStore';
+
+jest.mock(
+  'react-native-safe-area-context',
+  () => require('react-native-safe-area-context/jest/mock').default,
+);
+
+const user = {
+  id: 'user-1',
+  name: 'Sami',
+  email: 'sami@example.com',
+  createdAt: '2026-12-20T00:00:00.000Z',
+};
+
+const navigationRef = createNavigationContainerRef<RootStackParamList>();
+let renderer: ReactTestRenderer.ReactTestRenderer;
+
+const currentRoute = () => navigationRef.getCurrentRoute();
+
+async function run(action: () => void) {
+  await act(async () => {
+    action();
+  });
+}
+
+async function press(title: string) {
+  const button = renderer.root
+    .findAllByType(Button)
+    .find(item => item.props.title === title);
+  if (!button) {
+    throw new Error(`Button not found: ${title}`);
+  }
+  await run(() => button.props.onPress());
+}
+
+const goBack = () => run(() => navigationRef.goBack());
+
+describe('Nested stacks (E3)', () => {
+  beforeEach(async () => {
+    configureRecipeRepository({ delayMs: 0 });
+    useAuthStore.setState({ user });
+    await act(async () => {
+      renderer = ReactTestRenderer.create(
+        <SafeAreaProvider>
+          <ThemeProvider>
+            <NavigationContainer ref={navigationRef}>
+              <RootNavigator />
+            </NavigationContainer>
+          </ThemeProvider>
+        </SafeAreaProvider>,
+      );
+    });
+  });
+
+  afterEach(async () => {
+    await act(async () => renderer.unmount());
+  });
+
+  it('goes Discover -> Category -> Detail and back', async () => {
+    const discover = renderer.root.findByType(DiscoverScreen);
+    const chip = discover.findAll(
+      node =>
+        typeof node.props.onPress === 'function' &&
+        node.findAll(child => child.props.label === 'Dessert').length > 0,
+    );
+    await run(() => chip[chip.length - 1]?.props.onPress());
+    await press('Ouvrir la catégorie Dessert');
+    expect(currentRoute()).toMatchObject({
+      name: 'Category',
+      params: { category: 'Dessert' },
+    });
+
+    const cards = renderer.root
+      .findByType(CategoryScreen)
+      .findAllByType(RecipeCard);
+    expect(cards.length).toBeGreaterThan(0);
+    expect(cards.every(card => card.props.recipe.category === 'Dessert')).toBe(
+      true,
+    );
+
+    const recipe = cards[0]?.props.recipe;
+    await run(() => cards[0]?.props.onPress(recipe));
+    expect(currentRoute()).toMatchObject({
+      name: 'RecipeDetail',
+      params: { recipeId: recipe.id },
+    });
+
+    await goBack();
+    expect(currentRoute()?.name).toBe('Category');
+    await goBack();
+    expect(currentRoute()?.name).toBe('DiscoverHome');
+  });
+
+  it('goes My recipes -> Form -> Detail, then back to the list', async () => {
+    await run(() =>
+      navigationRef.navigate('App', {
+        screen: 'MyRecipes',
+        params: { screen: 'MyRecipesList' },
+      }),
+    );
+    await press('Nouvelle recette');
+    expect(currentRoute()?.name).toBe('RecipeForm');
+    await press('Voir le détail');
+    expect(currentRoute()?.name).toBe('RecipeDetail');
+    await goBack();
+    expect(currentRoute()?.name).toBe('MyRecipesList');
+  });
+
+  it('goes Journal -> New entry -> Detail, then back to the journal', async () => {
+    await run(() =>
+      navigationRef.navigate('App', {
+        screen: 'Journal',
+        params: { screen: 'JournalList' },
+      }),
+    );
+    await press('Nouvelle entrée');
+    expect(currentRoute()?.name).toBe('JournalForm');
+    await press("Voir l'entrée");
+    expect(currentRoute()?.name).toBe('JournalDetail');
+    await goBack();
+    expect(currentRoute()?.name).toBe('JournalList');
+  });
+
+  it.each(['Discover', 'MyRecipes', 'Shopping', 'Journal'] as const)(
+    'opens the profile from the %s header',
+    async tab => {
+      await run(() =>
+        navigationRef.navigate('App', {
+          screen: tab,
+        } as RootStackParamList['App']),
+      );
+      const origin = currentRoute()?.name;
+      const buttons = renderer.root.findAllByType(ProfileButton);
+      // Tabs are mounted on first visit, so the last one is the current tab
+      await run(() => buttons[buttons.length - 1]?.props.onPress());
+      expect(currentRoute()?.name).toBe('Profile');
+      await goBack();
+      expect(currentRoute()?.name).toBe(origin);
+    },
+  );
+});

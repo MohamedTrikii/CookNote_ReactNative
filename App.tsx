@@ -11,9 +11,16 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import { useStoresHydrated } from './src/hooks/useStoresHydrated';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
+  const hydrated = useStoresHydrated();
+
+  // Show nothing until the session is restored, to avoid a login screen flash
+  if (!hydrated) {
+    return null;
+  }
 
   return (
     <SafeAreaProvider>

@@ -84,6 +84,14 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+
+        // react-native-quick-base64 (requis par quick-crypto) appelle une fonction
+        // depreciee par React Native 0.89 : on la garde en avertissement, pas en erreur.
+        externalNativeBuild {
+            cmake {
+                cppFlags "-Wno-error=deprecated-declarations"
+            }
+        }
     }
     signingConfigs {
         debug {

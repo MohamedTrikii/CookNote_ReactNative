@@ -3,22 +3,34 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { RecipeNotFoundError } from '../errors';
 import { recipeRepository } from '../repositories';
-import type { Recipe, RecipeInput } from '../types';
+import type { Category, Difficulty, Recipe, RecipeInput } from '../types';
 import { zustandStorage } from './storage';
+
+export interface RecipeFilters {
+  query?: string;
+  category?: Category | null;
+  difficulty?: Difficulty | null;
+  userId?: string;
+}
 
 export interface RecipesState {
   /** Built-in recipes loaded asynchronously from `recipeRepository`. */
   catalogRecipes: Recipe[];
   /** User-created recipes persisted per account (`createdBy`). */
   customRecipes: Recipe[];
+  /** Featured random recipe displayed on the Discover screen. */
+  randomRecipe: Recipe | null;
+  randomLoading: boolean;
   loading: boolean;
   error: string | null;
 }
 
 export interface RecipesActions {
   fetchCatalog: () => Promise<void>;
+  fetchRandomRecipe: () => Promise<void>;
   retry: () => Promise<void>;
   getAllRecipes: (userId?: string) => Recipe[];
+  filterRecipes: (filters: RecipeFilters) => Recipe[];
   getUserRecipes: (userId: string) => Recipe[];
   getRecipeById: (id: string) => Recipe | undefined;
   createRecipe: (input: RecipeInput, userId: string) => Recipe;
@@ -31,11 +43,39 @@ export interface RecipesActions {
   clearError: () => void;
 }
 
+export function filterRecipeList(
+  recipes: readonly Recipe[],
+  { query, category, difficulty }: Omit<RecipeFilters, 'userId'>,
+): Recipe[] {
+  const term = query?.trim().toLowerCase() ?? '';
+
+  return recipes.filter(recipe => {
+    if (category && recipe.category !== category) {
+      return false;
+    }
+    if (difficulty && recipe.difficulty !== difficulty) {
+      return false;
+    }
+    if (!term) {
+      return true;
+    }
+
+    return (
+      recipe.title.toLowerCase().includes(term) ||
+      recipe.description.toLowerCase().includes(term) ||
+      recipe.category.toLowerCase().includes(term) ||
+      recipe.ingredients.some(ing => ing.name.toLowerCase().includes(term))
+    );
+  });
+}
+
 export const useRecipesStore = create<RecipesState & RecipesActions>()(
   persist(
     (set, get) => ({
       catalogRecipes: [],
       customRecipes: [],
+      randomRecipe: null,
+      randomLoading: false,
       loading: false,
       error: null,
 
@@ -57,6 +97,20 @@ export const useRecipesStore = create<RecipesState & RecipesActions>()(
         }
       },
 
+      fetchRandomRecipe: async () => {
+        if (get().randomLoading) {
+          return;
+        }
+        set({ randomLoading: true });
+
+        try {
+          const recipe = await recipeRepository.getRandom();
+          set({ randomRecipe: recipe, randomLoading: false });
+        } catch {
+          set({ randomLoading: false });
+        }
+      },
+
       retry: async () => {
         set({ error: null });
         await get().fetchCatalog();
@@ -69,6 +123,13 @@ export const useRecipesStore = create<RecipesState & RecipesActions>()(
           : [];
         return [...visibleCustom, ...catalogRecipes];
       },
+
+      filterRecipes: ({ query, category, difficulty, userId }) =>
+        filterRecipeList(get().getAllRecipes(userId), {
+          query,
+          category,
+          difficulty,
+        }),
 
       getUserRecipes: userId =>
         get().customRecipes.filter(recipe => recipe.createdBy === userId),

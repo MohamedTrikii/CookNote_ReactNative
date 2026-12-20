@@ -1,3 +1,4 @@
+export { ProfileButton, type ProfileButtonProps } from './ProfileButton';
 export {
   RatingStars,
   type RatingStarsProps,

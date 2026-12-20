@@ -1,7 +1,9 @@
 import React from 'react';
 import ReactTestRenderer, { act } from 'react-test-renderer';
+import { BottomTabBar } from '@react-navigation/bottom-tabs';
 import App from '../App';
-import { Button, Header } from '../src/components';
+import { Button, Header, ProfileButton } from '../src/components';
+import { configureRecipeRepository } from '../src/repositories';
 import { useAuthStore } from '../src/store/useAuthStore';
 
 jest.mock(
@@ -38,6 +40,7 @@ async function press(title: string) {
 
 describe('RootNavigator (E2)', () => {
   beforeEach(() => {
+    configureRecipeRepository({ delayMs: 0 });
     useAuthStore.setState(useAuthStore.getInitialState(), true);
   });
 
@@ -58,9 +61,11 @@ describe('RootNavigator (E2)', () => {
     await renderApp();
 
     expect(titles()).toEqual(['Découvrir']);
-    const labels = JSON.stringify(renderer.toJSON());
     for (const label of ['Découvrir', 'Mes recettes', 'Courses', 'Carnet']) {
-      expect(labels).toContain(label);
+      const tabLabels = renderer.root
+        .findByType(BottomTabBar)
+        .findAll(node => node.props.children === label);
+      expect(tabLabels.length).toBeGreaterThan(0);
     }
   });
 
@@ -71,6 +76,10 @@ describe('RootNavigator (E2)', () => {
     });
     expect(titles()).toEqual(['Découvrir']);
 
+    const profileButton = renderer.root.findByType(ProfileButton);
+    await act(async () => {
+      profileButton.props.onPress();
+    });
     await press('Se déconnecter');
     expect(titles()).toEqual(['Connexion']);
   });

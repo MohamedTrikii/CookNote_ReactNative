@@ -4,6 +4,7 @@ import type {
   NavigatorScreenParams,
 } from '@react-navigation/native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { Category, JournalEntry, Recipe } from '../types';
 
 /** Public area: no session. */
 export type AuthStackParamList = {
@@ -11,17 +12,37 @@ export type AuthStackParamList = {
   Register: undefined;
 };
 
+export type DiscoverStackParamList = {
+  DiscoverHome: undefined;
+  Category: { category: Category };
+  RecipeDetail: { recipeId: Recipe['id'] };
+};
+
+export type MyRecipesStackParamList = {
+  MyRecipesList: undefined;
+  /** Without `recipeId` the form creates a recipe, with it the form edits it. */
+  RecipeForm: { recipeId?: Recipe['id'] } | undefined;
+  RecipeDetail: { recipeId: Recipe['id'] };
+};
+
+export type JournalStackParamList = {
+  JournalList: undefined;
+  JournalForm: undefined;
+  JournalDetail: { entryId: JournalEntry['id'] };
+};
+
 /** Private area: one entry per tab. */
 export type AppTabsParamList = {
-  Discover: undefined;
-  MyRecipes: undefined;
+  Discover: NavigatorScreenParams<DiscoverStackParamList>;
+  MyRecipes: NavigatorScreenParams<MyRecipesStackParamList>;
   Shopping: undefined;
-  Journal: undefined;
+  Journal: NavigatorScreenParams<JournalStackParamList>;
 };
 
 export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthStackParamList>;
   App: NavigatorScreenParams<AppTabsParamList>;
+  Profile: undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =
@@ -37,4 +58,22 @@ export type AppTabsScreenProps<T extends keyof AppTabsParamList> =
   CompositeScreenProps<
     BottomTabScreenProps<AppTabsParamList, T>,
     RootStackScreenProps<keyof RootStackParamList>
+  >;
+
+export type DiscoverStackScreenProps<T extends keyof DiscoverStackParamList> =
+  CompositeScreenProps<
+    NativeStackScreenProps<DiscoverStackParamList, T>,
+    AppTabsScreenProps<'Discover'>
+  >;
+
+export type MyRecipesStackScreenProps<T extends keyof MyRecipesStackParamList> =
+  CompositeScreenProps<
+    NativeStackScreenProps<MyRecipesStackParamList, T>,
+    AppTabsScreenProps<'MyRecipes'>
+  >;
+
+export type JournalStackScreenProps<T extends keyof JournalStackParamList> =
+  CompositeScreenProps<
+    NativeStackScreenProps<JournalStackParamList, T>,
+    AppTabsScreenProps<'Journal'>
   >;

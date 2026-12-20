@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuthStore } from '../store/useAuthStore';
+import { useRecipesStore } from '../store/useRecipesStore';
 
 interface PersistedStore {
   persist: {
@@ -9,7 +10,10 @@ interface PersistedStore {
 }
 
 /** Every persisted store must be listed here, so the app waits for it. */
-const PERSISTED_STORES: readonly PersistedStore[] = [useAuthStore];
+const PERSISTED_STORES: readonly PersistedStore[] = [
+  useAuthStore,
+  useRecipesStore,
+];
 
 function areHydrated(stores: readonly PersistedStore[]): boolean {
   return stores.every(store => store.persist.hasHydrated());

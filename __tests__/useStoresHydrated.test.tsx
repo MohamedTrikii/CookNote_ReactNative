@@ -6,6 +6,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { useStoresHydrated } from '../src/hooks/useStoresHydrated';
 import { useAuthStore } from '../src/store/useAuthStore';
 import { useFavoritesStore } from '../src/store/useFavoritesStore';
+import { useJournalStore } from '../src/store/useJournalStore';
 import { useRecipesStore } from '../src/store/useRecipesStore';
 
 /** Store whose restoration ends only when `finish` is called. */
@@ -64,6 +65,7 @@ describe('useStoresHydrated (D8)', () => {
     ['useAuthStore', useAuthStore],
     ['useRecipesStore', useRecipesStore],
     ['useFavoritesStore', useFavoritesStore],
+    ['useJournalStore', useJournalStore],
   ])('waits for %s', async (_name, store) => {
     const spy = jest.spyOn(store.persist, 'hasHydrated').mockReturnValue(false);
     const text = await render();

@@ -79,3 +79,10 @@ export type JournalStackScreenProps<T extends keyof JournalStackParamList> =
     NativeStackScreenProps<JournalStackParamList, T>,
     AppTabsScreenProps<'Journal'>
   >;
+
+/** Lets `useNavigation()` know every screen without a generic. */
+declare global {
+  namespace ReactNavigation {
+    interface RootParamList extends RootStackParamList {}
+  }
+}

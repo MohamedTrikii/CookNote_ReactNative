@@ -18,4 +18,16 @@ buildscript {
     }
 }
 
+// react-native-image-picker fixe compileSdk a 35, alors que React Native 0.89
+// demande au moins 36 : on lui applique la version du projet.
+subprojects { sub ->
+    if (sub.name == "react-native-image-picker") {
+        sub.pluginManager.withPlugin("com.android.library") {
+            sub.androidComponents.finalizeDsl { ext ->
+                ext.compileSdk = rootProject.ext.compileSdkVersion
+            }
+        }
+    }
+}
+
 apply plugin: "com.facebook.react.rootproject"

@@ -43,6 +43,8 @@ export type RootStackParamList = {
   Auth: NavigatorScreenParams<AuthStackParamList>;
   App: NavigatorScreenParams<AppTabsParamList>;
   Profile: undefined;
+  /** Opened as a modal above the tabs. */
+  Scan: undefined;
 };
 
 export type RootStackScreenProps<T extends keyof RootStackParamList> =

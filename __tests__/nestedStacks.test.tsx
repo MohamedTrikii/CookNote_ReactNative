@@ -1,5 +1,8 @@
 import React from 'react';
-import ReactTestRenderer, { act } from 'react-test-renderer';
+import ReactTestRenderer, {
+  act,
+  type ReactTestInstance,
+} from 'react-test-renderer';
 import {
   createNavigationContainerRef,
   NavigationContainer,
@@ -71,13 +74,19 @@ describe('Nested stacks (E3)', () => {
   });
 
   it('goes Discover -> Category -> Detail and back', async () => {
-    const discover = renderer.root.findByType(DiscoverScreen);
-    const chip = discover.findAll(
-      node =>
-        typeof node.props.onPress === 'function' &&
-        node.findAll(child => child.props.label === 'Dessert').length > 0,
-    );
-    await run(() => chip[chip.length - 1]?.props.onPress());
+    // Recipe cards also show a "Dessert" badge: keep the category chip only
+    const insideCard = (node: ReactTestInstance | null): boolean =>
+      node !== null && (node.type === RecipeCard || insideCard(node.parent));
+    const chip = renderer.root
+      .findByType(DiscoverScreen)
+      .findAll(
+        node =>
+          typeof node.props.onPress === 'function' &&
+          !insideCard(node) &&
+          node.findAll(child => child.props.label === 'Dessert').length > 0,
+      )
+      .pop();
+    await run(() => chip?.props.onPress());
     await press('Ouvrir la catégorie Dessert');
     expect(currentRoute()).toMatchObject({
       name: 'Category',

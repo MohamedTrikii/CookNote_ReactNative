@@ -16,6 +16,11 @@ export function JournalFormScreen({
       padded
     >
       <Button
+        title="Scanner un QR code"
+        variant="outline"
+        onPress={() => navigation.navigate('Scan')}
+      />
+      <Button
         title="Voir l'entrée"
         // The detail replaces the form, so back returns to the journal
         onPress={() =>

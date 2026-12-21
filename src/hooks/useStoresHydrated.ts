@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAuthStore } from '../store/useAuthStore';
+import { useFavoritesStore } from '../store/useFavoritesStore';
 import { useRecipesStore } from '../store/useRecipesStore';
 
 interface PersistedStore {
@@ -13,6 +14,7 @@ interface PersistedStore {
 const PERSISTED_STORES: readonly PersistedStore[] = [
   useAuthStore,
   useRecipesStore,
+  useFavoritesStore,
 ];
 
 function areHydrated(stores: readonly PersistedStore[]): boolean {

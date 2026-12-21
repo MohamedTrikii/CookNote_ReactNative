@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { ProfileScreen } from '../screens/ProfileScreen';
+import { ScanScreen } from '../screens/ScanScreen';
 import { useIsAuthenticated } from '../store/useAuthStore';
 import { AppTabs } from './AppTabs';
 import { AuthStack } from './AuthStack';
@@ -21,6 +22,11 @@ export function RootNavigator(): React.JSX.Element {
         <>
           <Stack.Screen name="App" component={AppTabs} />
           <Stack.Screen name="Profile" component={ProfileScreen} />
+          <Stack.Screen
+            name="Scan"
+            component={ScanScreen}
+            options={{ presentation: 'modal' }}
+          />
         </>
       ) : (
         <Stack.Screen name="Auth" component={AuthStack} />

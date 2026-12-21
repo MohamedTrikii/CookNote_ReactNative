@@ -8,7 +8,7 @@ import {
   NavigationContainer,
 } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Button, ProfileButton, RecipeCard } from '../src/components';
+import { Button, Input, ProfileButton, RecipeCard } from '../src/components';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { RootNavigator } from '../src/navigation/RootNavigator';
 import type { RootStackParamList } from '../src/navigation/types';
@@ -123,7 +123,33 @@ describe('Nested stacks (E3)', () => {
     );
     await press('Nouvelle recette');
     expect(currentRoute()?.name).toBe('RecipeForm');
-    await press('Voir le détail');
+
+    const fillInput = async (
+      matcher: (props: Record<string, unknown>) => boolean,
+      value: string,
+    ) => {
+      const input = renderer.root
+        .findAllByType(Input)
+        .find(item => matcher(item.props));
+      if (!input) {
+        throw new Error(`Input not found for value: ${value}`);
+      }
+      await run(() => input.props.onChangeText(value));
+    };
+
+    await fillInput(p => p.label === 'Titre', 'Crêpes Maison');
+    await fillInput(
+      p => p.label === 'Description',
+      'De délicieuses crêpes légères et dorées.',
+    );
+    await fillInput(p => p.placeholder === 'Nom (ex : Farine)', 'Farine');
+    await fillInput(p => p.placeholder === 'Quantité', '250');
+    await fillInput(
+      p => p.placeholder === "Décrivez l'étape 1...",
+      'Mélanger et cuire.',
+    );
+
+    await press('Créer la recette');
     expect(currentRoute()?.name).toBe('RecipeDetail');
     await goBack();
     expect(currentRoute()?.name).toBe('MyRecipesList');

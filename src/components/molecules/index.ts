@@ -6,3 +6,4 @@ export {
 } from './RatingStars';
 export { RecipeCard, type RecipeCardProps } from './RecipeCard';
 export { SearchBar, type SearchBarProps } from './SearchBar';
+export { ShoppingItemRow, type ShoppingItemRowProps } from './ShoppingItemRow';

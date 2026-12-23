@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { useShallow } from 'zustand/react/shallow';
 import {
   AppLayout,
   Button,
@@ -33,13 +34,25 @@ export function JournalFormScreen({
   const userId = useAuthStore(state => state.user?.id);
   const { addEntry } = useJournalActions();
 
-  // Two separate selectors: a new array in a selector would render forever
-  const catalogRecipes = useRecipesStore(state => state.catalogRecipes);
-  const customRecipes = useRecipesStore(state => state.customRecipes);
-  const loading = useRecipesStore(state => state.loading);
-  const loadError = useRecipesStore(state => state.error);
-  const fetchCatalog = useRecipesStore(state => state.fetchCatalog);
-  const retry = useRecipesStore(state => state.retry);
+  // Several values: useShallow (p.290). The two lists are read as they are
+  // and merged in useMemo, as a new array in a selector would render forever.
+  const {
+    catalogRecipes,
+    customRecipes,
+    loading,
+    error: loadError,
+    fetchCatalog,
+    retry,
+  } = useRecipesStore(
+    useShallow(state => ({
+      catalogRecipes: state.catalogRecipes,
+      customRecipes: state.customRecipes,
+      loading: state.loading,
+      error: state.error,
+      fetchCatalog: state.fetchCatalog,
+      retry: state.retry,
+    })),
+  );
 
   const {
     pickFromGallery,

@@ -8,7 +8,13 @@ import {
   NavigationContainer,
 } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Button, Input, ProfileButton, RecipeCard } from '../src/components';
+import {
+  Button,
+  Input,
+  JournalEntryCard,
+  ProfileButton,
+  RecipeCard,
+} from '../src/components';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { RootNavigator } from '../src/navigation/RootNavigator';
 import type { RootStackParamList } from '../src/navigation/types';
@@ -16,6 +22,7 @@ import { configureRecipeRepository } from '../src/repositories';
 import { CategoryScreen } from '../src/screens/CategoryScreen';
 import { DiscoverScreen } from '../src/screens/DiscoverScreen';
 import { useAuthStore } from '../src/store/useAuthStore';
+import { useJournalStore } from '../src/store/useJournalStore';
 
 jest.mock(
   'react-native-safe-area-context',
@@ -164,10 +171,24 @@ describe('Nested stacks (E3)', () => {
     );
     await press('Nouvelle entrée');
     expect(currentRoute()?.name).toBe('JournalForm');
-    await press("Voir l'entrée");
+    await goBack();
+
+    await run(() => {
+      useJournalStore.getState().addEntry(user.id, {
+        recipeId: 'recipe-1',
+        recipeTitle: 'Crêpes',
+        photoUri: 'file:///crepes.jpg',
+        date: '2026-12-20T12:00:00.000Z',
+        rating: 4,
+        comment: '',
+      });
+    });
+    const card = renderer.root.findByType(JournalEntryCard);
+    await run(() => card.props.onPress(card.props.entry));
     expect(currentRoute()?.name).toBe('JournalDetail');
     await goBack();
     expect(currentRoute()?.name).toBe('JournalList');
+    await run(() => useJournalStore.setState({ byUser: {} }));
   });
 
   it.each(['Discover', 'MyRecipes', 'Shopping', 'Journal'] as const)(

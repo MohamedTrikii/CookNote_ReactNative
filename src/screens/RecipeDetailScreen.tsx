@@ -47,6 +47,7 @@ export function RecipeDetailScreen({
   const userId = useAuthStore(state => state.user?.id);
 
   const recipe = useRecipesStore(state => state.getRecipeById(recipeId));
+  const catalogCount = useRecipesStore(state => state.catalogRecipes.length);
   const loading = useRecipesStore(state => state.loading);
   const error = useRecipesStore(state => state.error);
   const fetchCatalog = useRecipesStore(state => state.fetchCatalog);
@@ -60,10 +61,10 @@ export function RecipeDetailScreen({
   const [addedToShopping, setAddedToShopping] = useState(false);
 
   useEffect(() => {
-    if (!recipe && !loading && !error) {
+    if (!recipe && catalogCount === 0 && !loading && !error) {
       fetchCatalog();
     }
-  }, [error, fetchCatalog, loading, recipe]);
+  }, [catalogCount, error, fetchCatalog, loading, recipe]);
 
   useEffect(() => {
     if (recipe) {

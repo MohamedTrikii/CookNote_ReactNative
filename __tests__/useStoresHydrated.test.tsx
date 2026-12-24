@@ -5,7 +5,10 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { useStoresHydrated } from '../src/hooks/useStoresHydrated';
 import { useAuthStore } from '../src/store/useAuthStore';
+import { useFavoritesStore } from '../src/store/useFavoritesStore';
+import { useJournalStore } from '../src/store/useJournalStore';
 import { useRecipesStore } from '../src/store/useRecipesStore';
+import { useShoppingStore } from '../src/store/useShoppingStore';
 
 /** Store whose restoration ends only when `finish` is called. */
 function createSlowStore(name: string) {
@@ -62,6 +65,9 @@ describe('useStoresHydrated (D8)', () => {
   it.each([
     ['useAuthStore', useAuthStore],
     ['useRecipesStore', useRecipesStore],
+    ['useFavoritesStore', useFavoritesStore],
+    ['useJournalStore', useJournalStore],
+    ['useShoppingStore', useShoppingStore],
   ])('waits for %s', async (_name, store) => {
     const spy = jest.spyOn(store.persist, 'hasHydrated').mockReturnValue(false);
     const text = await render();

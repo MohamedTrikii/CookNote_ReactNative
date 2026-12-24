@@ -1,3 +1,7 @@
+export {
+  JournalEntryCard,
+  type JournalEntryCardProps,
+} from './JournalEntryCard';
 export { ProfileButton, type ProfileButtonProps } from './ProfileButton';
 export {
   RatingStars,
@@ -11,3 +15,4 @@ export {
   type SegmentedControlProps,
   type SegmentOption,
 } from './SegmentedControl';
+export { ShoppingItemRow, type ShoppingItemRowProps } from './ShoppingItemRow';

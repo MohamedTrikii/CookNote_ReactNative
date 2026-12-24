@@ -13,6 +13,8 @@ export interface RecipeFilters {
   userId?: string;
 }
 
+export type RequestStatus = 'idle' | 'loading' | 'success' | 'error';
+
 export interface RecipesState {
   /** Built-in recipes loaded asynchronously from `recipeRepository`. */
   catalogRecipes: Recipe[];
@@ -23,12 +25,18 @@ export interface RecipesState {
   randomLoading: boolean;
   loading: boolean;
   error: string | null;
+  /** Category currently loaded with `getByCategory` (F4). */
+  category: Category | null;
+  categoryRecipes: Recipe[];
+  categoryStatus: RequestStatus;
+  categoryError: string | null;
 }
 
 export interface RecipesActions {
   fetchCatalog: () => Promise<void>;
   fetchRandomRecipe: () => Promise<void>;
   retry: () => Promise<void>;
+  fetchByCategory: (category: Category) => Promise<void>;
   getAllRecipes: (userId?: string) => Recipe[];
   filterRecipes: (filters: RecipeFilters) => Recipe[];
   getUserRecipes: (userId: string) => Recipe[];
@@ -78,6 +86,10 @@ export const useRecipesStore = create<RecipesState & RecipesActions>()(
       randomLoading: false,
       loading: false,
       error: null,
+      category: null,
+      categoryRecipes: [],
+      categoryStatus: 'idle',
+      categoryError: null,
 
       fetchCatalog: async () => {
         if (get().loading) {
@@ -114,6 +126,33 @@ export const useRecipesStore = create<RecipesState & RecipesActions>()(
       retry: async () => {
         set({ error: null });
         await get().fetchCatalog();
+      },
+
+      fetchByCategory: async category => {
+        set(state => ({
+          category,
+          // Keep the list only when reloading the same category.
+          categoryRecipes:
+            state.category === category ? state.categoryRecipes : [],
+          categoryStatus: 'loading',
+          categoryError: null,
+        }));
+
+        try {
+          const recipes = await recipeRepository.getByCategory(category);
+          // Ignore an old answer if another category was opened meanwhile.
+          if (get().category === category) {
+            set({ categoryRecipes: recipes, categoryStatus: 'success' });
+          }
+        } catch (err) {
+          if (get().category === category) {
+            const message =
+              err instanceof Error
+                ? err.message
+                : 'Impossible de charger cette catégorie.';
+            set({ categoryStatus: 'error', categoryError: message });
+          }
+        }
       },
 
       getAllRecipes: userId => {

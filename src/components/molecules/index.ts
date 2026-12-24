@@ -6,3 +6,8 @@ export {
 } from './RatingStars';
 export { RecipeCard, type RecipeCardProps } from './RecipeCard';
 export { SearchBar, type SearchBarProps } from './SearchBar';
+export {
+  SegmentedControl,
+  type SegmentedControlProps,
+  type SegmentOption,
+} from './SegmentedControl';

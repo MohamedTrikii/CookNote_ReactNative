@@ -1,3 +1,7 @@
+export {
+  JournalEntryCard,
+  type JournalEntryCardProps,
+} from './JournalEntryCard';
 export { ProfileButton, type ProfileButtonProps } from './ProfileButton';
 export {
   RatingStars,

@@ -1,0 +1,1 @@
+export { RecipeNotFoundError } from './RecipeNotFoundError';

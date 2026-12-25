@@ -4,6 +4,7 @@ import { useJournalStore } from '../store/useJournalStore';
 import { useFavoritesStore } from '../store/useFavoritesStore';
 import { useRecipesStore } from '../store/useRecipesStore';
 import { useShoppingStore } from '../store/useShoppingStore';
+import { useSettingsStore } from '../store/useSettingsStore';
 
 interface PersistedStore {
   persist: {
@@ -19,6 +20,7 @@ const PERSISTED_STORES: readonly PersistedStore[] = [
   useFavoritesStore,
   useJournalStore,
   useShoppingStore,
+  useSettingsStore,
 ];
 
 function areHydrated(stores: readonly PersistedStore[]): boolean {

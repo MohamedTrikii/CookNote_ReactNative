@@ -8,7 +8,13 @@ import {
   NavigationContainer,
 } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Button, ProfileButton, RecipeCard } from '../src/components';
+import {
+  Button,
+  Input,
+  JournalEntryCard,
+  ProfileButton,
+  RecipeCard,
+} from '../src/components';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import { RootNavigator } from '../src/navigation/RootNavigator';
 import type { RootStackParamList } from '../src/navigation/types';
@@ -16,6 +22,7 @@ import { configureRecipeRepository } from '../src/repositories';
 import { CategoryScreen } from '../src/screens/CategoryScreen';
 import { DiscoverScreen } from '../src/screens/DiscoverScreen';
 import { useAuthStore } from '../src/store/useAuthStore';
+import { useJournalStore } from '../src/store/useJournalStore';
 
 jest.mock(
   'react-native-safe-area-context',
@@ -123,7 +130,33 @@ describe('Nested stacks (E3)', () => {
     );
     await press('Nouvelle recette');
     expect(currentRoute()?.name).toBe('RecipeForm');
-    await press('Voir le détail');
+
+    const fillInput = async (
+      matcher: (props: Record<string, unknown>) => boolean,
+      value: string,
+    ) => {
+      const input = renderer.root
+        .findAllByType(Input)
+        .find(item => matcher(item.props));
+      if (!input) {
+        throw new Error(`Input not found for value: ${value}`);
+      }
+      await run(() => input.props.onChangeText(value));
+    };
+
+    await fillInput(p => p.label === 'Titre', 'Crêpes Maison');
+    await fillInput(
+      p => p.label === 'Description',
+      'De délicieuses crêpes légères et dorées.',
+    );
+    await fillInput(p => p.placeholder === 'Nom (ex : Farine)', 'Farine');
+    await fillInput(p => p.placeholder === 'Quantité', '250');
+    await fillInput(
+      p => p.placeholder === "Décrivez l'étape 1...",
+      'Mélanger et cuire.',
+    );
+
+    await press('Créer la recette');
     expect(currentRoute()?.name).toBe('RecipeDetail');
     await goBack();
     expect(currentRoute()?.name).toBe('MyRecipesList');
@@ -138,10 +171,24 @@ describe('Nested stacks (E3)', () => {
     );
     await press('Nouvelle entrée');
     expect(currentRoute()?.name).toBe('JournalForm');
-    await press("Voir l'entrée");
+    await goBack();
+
+    await run(() => {
+      useJournalStore.getState().addEntry(user.id, {
+        recipeId: 'recipe-1',
+        recipeTitle: 'Crêpes',
+        photoUri: 'file:///crepes.jpg',
+        date: '2026-12-20T12:00:00.000Z',
+        rating: 4,
+        comment: '',
+      });
+    });
+    const card = renderer.root.findByType(JournalEntryCard);
+    await run(() => card.props.onPress(card.props.entry));
     expect(currentRoute()?.name).toBe('JournalDetail');
     await goBack();
     expect(currentRoute()?.name).toBe('JournalList');
+    await run(() => useJournalStore.setState({ byUser: {} }));
   });
 
   it.each(['Discover', 'MyRecipes', 'Shopping', 'Journal'] as const)(

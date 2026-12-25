@@ -22,6 +22,7 @@ import {
   type JournalErrors,
   type JournalField,
 } from '../utils/journalValidation';
+import { findRecipeForUser } from '../utils/recipeQr';
 
 /** Only a few matches, so a short list is enough here (no FlatList). */
 const MAX_SUGGESTIONS = 5;
@@ -29,6 +30,7 @@ const MAX_SUGGESTIONS = 5;
 /** New journal entry (F9): recipe, photo, date, rating and comment. */
 export function JournalFormScreen({
   navigation,
+  route,
 }: JournalStackScreenProps<'JournalForm'>): React.JSX.Element {
   const { theme } = useTheme();
   const userId = useAuthStore(state => state.user?.id);
@@ -86,6 +88,31 @@ export function JournalFormScreen({
       delete next[field];
       return next;
     });
+
+  // Recipe chosen with the QR code (G6): the Scan modal comes back with popTo
+  const scannedRecipeId = route.params?.scannedRecipeId;
+  useEffect(() => {
+    if (!scannedRecipeId) {
+      return;
+    }
+    const scanned = findRecipeForUser(
+      scannedRecipeId,
+      catalogRecipes,
+      customRecipes,
+      userId,
+    );
+    if (scanned) {
+      setRecipe(scanned);
+      setQuery('');
+      setErrors(prev => {
+        const next = { ...prev };
+        delete next.recipe;
+        return next;
+      });
+    }
+    // Clear the param so "Changer" does not bring the same recipe back
+    navigation.setParams({ scannedRecipeId: undefined });
+  }, [catalogRecipes, customRecipes, navigation, scannedRecipeId, userId]);
 
   useEffect(() => {
     if (catalogRecipes.length === 0 && !loading && !loadError) {
@@ -310,10 +337,14 @@ export function JournalFormScreen({
 
       <View style={{ gap: theme.spacing.xs }}>
         <Text variant="label">Note</Text>
-        <RatingStars rating={rating} size="lg" onChange={value => {
+        <RatingStars
+          rating={rating}
+          size="lg"
+          onChange={value => {
             setRating(value);
             clearError('rating');
-          }} />
+          }}
+        />
         {errors.rating ? (
           <Text variant="caption" color="error">
             {errors.rating}

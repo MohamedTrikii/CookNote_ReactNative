@@ -27,7 +27,8 @@ export type MyRecipesStackParamList = {
 
 export type JournalStackParamList = {
   JournalList: undefined;
-  JournalForm: undefined;
+  /** Filled by the Scan modal with popTo (course p.333–336). */
+  JournalForm: { scannedRecipeId?: Recipe['id'] } | undefined;
   JournalDetail: { entryId: JournalEntry['id'] };
 };
 

@@ -40,7 +40,8 @@ export interface RecipesActions {
   getAllRecipes: (userId?: string) => Recipe[];
   filterRecipes: (filters: RecipeFilters) => Recipe[];
   getUserRecipes: (userId: string) => Recipe[];
-  getRecipeById: (id: string) => Recipe | undefined;
+  /** A custom recipe is only returned to the account that created it (D7). */
+  getRecipeById: (id: string, userId?: string) => Recipe | undefined;
   createRecipe: (input: RecipeInput, userId: string) => Recipe;
   updateRecipe: (
     id: string,
@@ -173,11 +174,12 @@ export const useRecipesStore = create<RecipesState & RecipesActions>()(
       getUserRecipes: userId =>
         get().customRecipes.filter(recipe => recipe.createdBy === userId),
 
-      getRecipeById: id => {
+      getRecipeById: (id, userId) => {
         const { customRecipes, catalogRecipes } = get();
         return (
-          customRecipes.find(recipe => recipe.id === id) ??
-          catalogRecipes.find(recipe => recipe.id === id)
+          customRecipes.find(
+            recipe => recipe.id === id && recipe.createdBy === userId,
+          ) ?? catalogRecipes.find(recipe => recipe.id === id)
         );
       },
 

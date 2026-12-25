@@ -46,7 +46,9 @@ export function RecipeDetailScreen({
   const rootNavigation = useNavigation();
   const userId = useAuthStore(state => state.user?.id);
 
-  const recipe = useRecipesStore(state => state.getRecipeById(recipeId));
+  const recipe = useRecipesStore(state =>
+    state.getRecipeById(recipeId, userId),
+  );
   const catalogCount = useRecipesStore(state => state.catalogRecipes.length);
   const loading = useRecipesStore(state => state.loading);
   const error = useRecipesStore(state => state.error);

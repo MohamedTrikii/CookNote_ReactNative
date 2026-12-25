@@ -4,7 +4,27 @@ Application mobile de recettes, de liste de courses et de carnet de cuisine, ré
 
 L'application est 100 % locale : elle n'a ni serveur ni appel à une API. Le catalogue de recettes est un fichier JSON intégré, et les données de l'utilisateur sont enregistrées sur le téléphone avec MMKV.
 
-> Projet en cours de développement. Ce README est complété au fil des sprints.
+## Fonctionnalités
+
+- **Compte** : inscription et connexion sur le téléphone, mot de passe hashé, session gardée
+- **Découvrir** : 25 recettes dans 5 catégories, recette au hasard, recherche et filtres
+- **Recette** : quantités recalculées selon le nombre de personnes, favori, ajout aux courses
+- **Mes recettes** : favoris et recettes personnelles à créer, modifier ou supprimer
+- **Courses** : liste par recette ou avec les ingrédients identiques fusionnés
+- **Carnet** : plats réalisés avec photo, date, note et commentaire ; choix de la recette par QR code
+- **Profil** : statistiques, thème clair ou sombre, simulation d'erreurs
+
+Chaque compte a ses propres données.
+
+## Captures d'écran
+
+| Démarrage | Connexion | Découvrir | Recette |
+| --- | --- | --- | --- |
+| <img src="docs/captures/demarrage.png" width="180" alt="Écran de démarrage"> | <img src="docs/captures/connexion.png" width="180" alt="Écran Connexion"> | <img src="docs/captures/decouvrir.png" width="180" alt="Écran Découvrir"> | <img src="docs/captures/recette.png" width="180" alt="Détail d'une recette"> |
+
+| Mes recettes | Courses | Carnet | Profil (thème sombre) |
+| --- | --- | --- | --- |
+| <img src="docs/captures/mes-recettes.png" width="180" alt="Écran Mes recettes"> | <img src="docs/captures/courses.png" width="180" alt="Liste de courses fusionnée"> | <img src="docs/captures/carnet.png" width="180" alt="Entrée du carnet"> | <img src="docs/captures/profil-sombre.png" width="180" alt="Écran Profil en thème sombre"> |
 
 ## Type de projet : React Native CLI
 
@@ -37,6 +57,7 @@ Nous avons choisi **React Navigation** plutôt qu'Expo Router :
 | Galerie | react-native-image-picker |
 | Hash du mot de passe | react-native-quick-crypto |
 | Écran de démarrage | react-native-bootsplash |
+| Tests | Jest |
 
 ## Prérequis
 
@@ -70,7 +91,11 @@ GitHub Actions compile un APK à chaque push sur `main`, `develop` et les branch
 2. Télécharger l'APK dans la section **Artifacts**.
 3. L'installer sur un téléphone Android 64 bits (arm64-v8a).
 
-L'APK `release` fonctionne seul. L'APK `debug` a besoin de Metro (`npm start`) sur un PC connecté au même réseau Wi-Fi.
+L'APK `release` (compilé depuis `main`) fonctionne seul. L'APK `debug` a besoin de Metro (`npm start`) sur un PC connecté au même réseau Wi-Fi.
+
+### iOS
+
+Le projet `ios/` est configuré, mais il n'a pas été testé : il faut un Mac avec Xcode.
 
 ## Vérifications
 
@@ -92,14 +117,14 @@ src/
   navigation/      navigateurs et types des routes
   repositories/    accès au catalogue
   store/           stores Zustand et stockage MMKV
+  services/        chargement et validation du JSON
+  context/         thème clair / sombre
+  errors/          erreurs typées
   hooks/  theme/  types/  utils/
+__tests__/         tests Jest
 ```
 
 Les écrans n'accèdent jamais directement au JSON ni à MMKV : ils passent par les stores, qui utilisent le repository ou le middleware `persist`.
-
-## Captures d'écran
-
-À venir avec les premiers écrans.
 
 ## Répartition des tâches
 

@@ -116,11 +116,18 @@ describe('Simuler des erreurs (C6)', () => {
       );
     });
 
-    const toggle = renderer.root.findByType(Switch);
+    const findSwitch = () =>
+      renderer.root
+        .findAllByType(Switch)
+        .find(s => s.props.accessibilityLabel === 'Simuler des erreurs');
+    const toggle = findSwitch();
+    if (!toggle) {
+      throw new Error('switch not found');
+    }
     expect(toggle.props.value).toBe(false);
     await act(async () => toggle.props.onValueChange(true));
     expect(useSettingsStore.getState().simulateErrors).toBe(true);
-    expect(renderer.root.findByType(Switch).props.value).toBe(true);
+    expect(findSwitch()?.props.value).toBe(true);
 
     await act(async () => renderer.unmount());
   });

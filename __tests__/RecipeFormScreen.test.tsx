@@ -154,7 +154,7 @@ describe('RecipeFormScreen (F7)', () => {
     });
 
     expect(
-      useRecipesStore.getState().getRecipeById(existing.id)?.title,
+      useRecipesStore.getState().getRecipeById(existing.id, 'user-1')?.title,
     ).toBe('Velouté Vert');
     expect(mockReplace).toHaveBeenCalledWith('RecipeDetail', {
       recipeId: existing.id,

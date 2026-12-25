@@ -60,7 +60,7 @@ export function RecipeFormScreen({
   const userId = useAuthStore(state => state.user?.id);
 
   const existingRecipe = useRecipesStore(state =>
-    recipeId ? state.getRecipeById(recipeId) : undefined,
+    recipeId ? state.getRecipeById(recipeId, userId) : undefined,
   );
   const createRecipe = useRecipesStore(state => state.createRecipe);
   const updateRecipe = useRecipesStore(state => state.updateRecipe);

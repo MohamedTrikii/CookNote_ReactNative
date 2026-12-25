@@ -23,6 +23,12 @@ export interface ShoppingState {
 export interface ShoppingActions {
   addFromRecipe: (userId: UserId, recipe: Recipe, servings: number) => void;
   toggleChecked: (userId: UserId, itemId: ItemId) => void;
+  /** Checks or unchecks several items at once (merged line, X2). */
+  setChecked: (
+    userId: UserId,
+    itemIds: readonly ItemId[],
+    checked: boolean,
+  ) => void;
   removeChecked: (userId: UserId) => void;
   clear: (userId: UserId) => void;
 }
@@ -84,6 +90,13 @@ export const useShoppingStore = create<ShoppingState & ShoppingActions>()(
             ),
           ),
 
+        setChecked: (userId, itemIds, checked) =>
+          update(userId, items =>
+            items.map(item =>
+              itemIds.includes(item.id) ? { ...item, checked } : item,
+            ),
+          ),
+
         removeChecked: userId =>
           update(userId, items => items.filter(item => !item.checked)),
 
@@ -131,9 +144,10 @@ export const useAddFromRecipe = (): AddFromRecipeHandler => {
 /** Actions of the shopping screen (F8) for the connected user. */
 export const useShoppingActions = () => {
   const userId = useAuthStore(state => state.user?.id);
-  const { toggleChecked, removeChecked, clear } = useShoppingStore(
+  const { toggleChecked, setChecked, removeChecked, clear } = useShoppingStore(
     useShallow(state => ({
       toggleChecked: state.toggleChecked,
+      setChecked: state.setChecked,
       removeChecked: state.removeChecked,
       clear: state.clear,
     })),
@@ -142,6 +156,11 @@ export const useShoppingActions = () => {
     toggleChecked: (itemId: ItemId) => {
       if (userId) {
         toggleChecked(userId, itemId);
+      }
+    },
+    setChecked: (itemIds: readonly ItemId[], checked: boolean) => {
+      if (userId) {
+        setChecked(userId, itemIds, checked);
       }
     },
     removeChecked: () => {

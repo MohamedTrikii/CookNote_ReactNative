@@ -3,7 +3,7 @@ import { Alert, SectionList } from 'react-native';
 import ReactTestRenderer, { act } from 'react-test-renderer';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { Button, ShoppingItemRow } from '../src/components';
+import { Button, SegmentedControl, ShoppingItemRow } from '../src/components';
 import { ThemeProvider } from '../src/context/ThemeContext';
 import type { AppTabsScreenProps } from '../src/navigation/types';
 import { ShoppingScreen } from '../src/screens/ShoppingScreen';
@@ -139,6 +139,46 @@ describe('ShoppingScreen (F8)', () => {
 
     expect(itemsOfUser().map(entry => entry.name)).toEqual(['Lait', 'Sel']);
     expect(texts()).toContain('0 / 2 articles achetés');
+  });
+
+  it('merges identical ingredients and checks them together (X2)', async () => {
+    useShoppingStore.setState({
+      byUser: {
+        [user.id]: [
+          item('1', 'Beurre', crepes),
+          item('2', 'Oignon', soupe),
+          item('3', 'beurre ', soupe),
+        ],
+      },
+    });
+    await renderScreen();
+    const showAs = (mode: string) =>
+      act(async () =>
+        renderer.root.findByType(SegmentedControl).props.onChange(mode),
+      );
+
+    // By recipe first (F8): nothing is merged
+    expect(rows()).toHaveLength(3);
+
+    await showAs('merged');
+    expect(rows().map(row => row.props.item.name)).toEqual([
+      'Beurre',
+      'Oignon',
+    ]);
+    expect(rows()[0]?.props.item.quantity).toBe(200);
+    expect(texts()).toContain('0 / 2 articles achetés');
+
+    await act(async () => rows()[0]?.props.onToggle(rows()[0]?.props.item.id));
+    expect(texts()).toContain('1 / 2 articles achetés');
+
+    // Both original items are checked, and the saved list is still complete
+    await showAs('recipe');
+    expect(rows()).toHaveLength(3);
+    expect(texts()).toContain('2 / 3 articles achetés');
+
+    await showAs('merged');
+    await act(async () => button('Supprimer les cochés')?.props.onPress());
+    expect(itemsOfUser().map(entry => entry.name)).toEqual(['Oignon']);
   });
 
   it('asks before emptying the list, then shows the empty message', async () => {

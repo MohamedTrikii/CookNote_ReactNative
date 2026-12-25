@@ -1,34 +1,64 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Alert, SectionList, StyleSheet, View } from 'react-native';
 import {
   AppLayout,
   Button,
   ProfileButton,
+  SegmentedControl,
   ShoppingItemRow,
   Text,
 } from '../components';
 import { useTheme } from '../hooks/useTheme';
 import type { AppTabsScreenProps } from '../navigation/types';
 import {
+  countShopping,
   useShoppingActions,
   useShoppingItems,
   useShoppingProgress,
 } from '../store/useShoppingStore';
+import { mergeShoppingItems } from '../utils/mergeShoppingItems';
 import { groupShoppingByRecipe } from '../utils/shoppingSections';
+
+type ViewMode = 'recipe' | 'merged';
+
+const VIEW_MODES = [
+  { value: 'recipe', label: 'Par recette' },
+  { value: 'merged', label: 'Fusionnée' },
+] as const;
 
 function ItemSeparator(): React.JSX.Element {
   return <View style={styles.itemSeparator} />;
 }
 
-/** Shopping list grouped by recipe (F8 #55). */
+/** Shopping list grouped by recipe (F8 #55) or with merged ingredients (X2 #72). */
 export function ShoppingScreen({
   navigation,
 }: AppTabsScreenProps<'Shopping'>): React.JSX.Element {
   const { theme } = useTheme();
   const items = useShoppingItems();
-  const { checked, total } = useShoppingProgress();
-  const { toggleChecked, removeChecked, clear } = useShoppingActions();
-  const sections = useMemo(() => groupShoppingByRecipe(items), [items]);
+  const progress = useShoppingProgress();
+  const { toggleChecked, setChecked, removeChecked, clear } =
+    useShoppingActions();
+  const [mode, setMode] = useState<ViewMode>('recipe');
+
+  // Derived from the store: merging never changes the saved items
+  const merged = useMemo(() => mergeShoppingItems(items), [items]);
+  const sections = useMemo(
+    () =>
+      mode === 'merged'
+        ? [{ key: 'merged', title: 'Tous les ingrédients', data: merged }]
+        : groupShoppingByRecipe(items),
+    [items, merged, mode],
+  );
+  const { checked, total } =
+    mode === 'merged' ? countShopping(merged) : progress;
+
+  const toggleMerged = (lineId: string) => {
+    const line = merged.find(item => item.id === lineId);
+    if (line) {
+      setChecked(line.itemIds, !line.checked);
+    }
+  };
 
   const confirmClear = () =>
     Alert.alert(
@@ -43,6 +73,11 @@ export function ShoppingScreen({
   const header =
     total > 0 ? (
       <View style={{ gap: theme.spacing.sm, marginBottom: theme.spacing.sm }}>
+        <SegmentedControl
+          options={VIEW_MODES}
+          value={mode}
+          onChange={setMode}
+        />
         <Text variant="h3">
           {checked} / {total} articles achetés
         </Text>
@@ -76,10 +111,13 @@ export function ShoppingScreen({
       }}
     >
       <SectionList
-        sections={sections}
+        sections={total > 0 ? sections : []}
         keyExtractor={item => item.id}
         renderItem={({ item }) => (
-          <ShoppingItemRow item={item} onToggle={toggleChecked} />
+          <ShoppingItemRow
+            item={item}
+            onToggle={mode === 'merged' ? toggleMerged : toggleChecked}
+          />
         )}
         renderSectionHeader={({ section }) => (
           <Text

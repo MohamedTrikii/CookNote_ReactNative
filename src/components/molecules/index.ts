@@ -16,3 +16,8 @@ export {
   type SegmentOption,
 } from './SegmentedControl';
 export { ShoppingItemRow, type ShoppingItemRowProps } from './ShoppingItemRow';
+export {
+  SettingSwitchRow,
+  type SettingSwitchRowProps,
+} from './SettingSwitchRow';
+export { StatTile, type StatTileProps } from './StatTile';
